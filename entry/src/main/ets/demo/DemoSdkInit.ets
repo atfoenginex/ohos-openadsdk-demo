@@ -35,10 +35,15 @@ async function doStart(context: common.UIAbilityContext): Promise<boolean> {
     .appID(BuildProfile.DEMO_APP_ID)
     .mediaID(BuildProfile.DEMO_MEDIA_ID)
     .secretKey(BuildProfile.DEMO_SECRET_KEY)
+    // 可选标识：留空时 SDK 自己取（UA 会预热 ArkWeb 拿系统 UA，OAID 走 getOAID）
     // 不注入伪造 OAID：优量汇等厂商按设备号匹配库存与测试设备白名单，假值会直接导致无填充
+    .customUserAgent(BuildProfile.DEMO_CUSTOM_UA)
+    .oaid(BuildProfile.DEMO_OAID)
+    // 用户 ID：写入 requests/上报的 params_app，接入方传登录态里的用户标识
+    .userID(BuildProfile.DEMO_USER_ID)
     .environmentType(EnvironmentType.development)
     .build();
-  // 先拿跟踪权限，再启动 SDK；Demo 通过 SDKConfig 注入伪造 OAID，未授权也能带上该值
+  // 先拿跟踪权限，再启动 SDK：未授权时 getOAID 会返回全 0 占位值
   await requestTrackingPermission(context);
   const success: boolean = await ATFAdSDK.start(context, config);
   hilog.info(DOMAIN, TAG, 'SDK 初始化%{public}s', success ? '成功' : '失败');
