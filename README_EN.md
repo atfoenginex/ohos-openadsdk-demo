@@ -106,10 +106,15 @@ Put your private registry credentials in `~/.ohpm/.ohpmrc` and never commit them
 {
   "dependencies": {
     "@atf/openadsdk": "1.1.0",
-    "@atf/gromore": "1.1.0"
+    "@atf/gromore": "1.1.0",
+    "@atf/gdt": "1.1.0",
+    // The GDT vendor HAR ships with this repo, see 7.1
+    "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
   }
 }
 ```
+
+> Drop the last two lines if you only need GroMore.
 
 Then run:
 
@@ -123,10 +128,12 @@ Initialize in `UIAbility.onCreate`. **Adapters must be registered before the SDK
 
 ```ts
 import { ATFAdSDK, EnvironmentType, SDKConfig } from '@atf/openadsdk';
+import { ATFGDTAdapter } from '@atf/gdt';
 import { ATFGroMoreAdapter } from '@atf/gromore';
 import BuildProfile from 'BuildProfile';
 
-// Register adapters (idempotent, safe to call repeatedly)
+// Register adapters before ATFAdSDK.start(); calls are idempotent
+ATFGDTAdapter.register();
 ATFGroMoreAdapter.register();
 
 const config = SDKConfig.builder()
@@ -151,7 +158,7 @@ Common `ATFAdSDK` APIs:
 | `ATFAdSDK.isInitialized` | Whether the SDK is initialized |
 | `ATFAdSDK.getAvailableAdapterNames()` | Names of the currently registered adapters |
 
-See the full implementation in `entry/src/main/ets/demo/DemoSdkInit.ets`.
+See the full implementation in `entry/src/main/ets/demo/DemoSdkInit.ets`. The demo registers both `gdt` and `gromore`; the GDT vendor HAR ships with this repo, see [7.1](#71-integrating-gdt).
 
 ## 6. Loading Ads
 

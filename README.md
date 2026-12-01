@@ -107,10 +107,15 @@ registry=https://ohpm.openharmony.cn/ohpm/,https://artifact.bytedance.com/reposi
 {
   "dependencies": {
     "@atf/openadsdk": "1.1.0",
-    "@atf/gromore": "1.1.0"
+    "@atf/gromore": "1.1.0",
+    "@atf/gdt": "1.1.0",
+    // 优量汇厂商 HAR 已随本仓库提供，见 7.1
+    "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
   }
 }
 ```
+
+> 只用 GroMore 的话，可以删掉最后两行。
 
 执行：
 
@@ -124,10 +129,12 @@ ohpm install --all
 
 ```ts
 import { ATFAdSDK, EnvironmentType, SDKConfig } from '@atf/openadsdk';
+import { ATFGDTAdapter } from '@atf/gdt';
 import { ATFGroMoreAdapter } from '@atf/gromore';
 import BuildProfile from 'BuildProfile';
 
-// 注册适配器（幂等，重复调用无副作用）
+// 注册适配器（幂等，重复调用无副作用）：必须在 ATFAdSDK.start() 之前
+ATFGDTAdapter.register();
 ATFGroMoreAdapter.register();
 
 const config = SDKConfig.builder()
@@ -152,7 +159,7 @@ const success: boolean = await ATFAdSDK.start(this.context, config);
 | `ATFAdSDK.isInitialized` | 是否已初始化 |
 | `ATFAdSDK.getAvailableAdapterNames()` | 当前已注册的适配器名称 |
 
-完整实现见 `entry/src/main/ets/demo/DemoSdkInit.ets`。
+完整实现见 `entry/src/main/ets/demo/DemoSdkInit.ets`。Demo 默认注册 `gdt` 与 `gromore` 两个适配器；优量汇厂商 HAR 已随仓库提供，接入说明见 [7.1](#71-接入优量汇-gdt)。
 
 ## 6. 广告接入
 
