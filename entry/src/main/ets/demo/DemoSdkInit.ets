@@ -3,6 +3,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { ATFAdSDK, EnvironmentType, SDKConfig } from '@atf/openadsdk';
 import { ATFGroMoreAdapter } from '@atf/gromore';
 // 接入其它厂商时按 README「接入更多厂商」一节添加依赖后再放开对应 import：
+// GDT 依赖已在 entry/oh-package.json5 声明；补 entry/libs/GDTUnionSDK-default-release.har 后放开下两行
 // import { ATFGDTAdapter } from '@atf/gdt';
 // import { ATFKuaiShouAdapter } from '@atf/kuaishou';
 // import { ATFMeiShuAdapter } from '@atf/meishu';

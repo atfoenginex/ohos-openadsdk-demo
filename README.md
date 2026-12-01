@@ -252,7 +252,7 @@ ad.bindAd(new NativeAdViewArgs(rootViewID, [clickViewID], [creativeViewID]));
 
 1. 从优量汇后台下载 HarmonyOS SDK，得到 `GDTUnionSDK-default-release.har`；
 2. 放到 `entry/libs/GDTUnionSDK-default-release.har`（本仓库已用 `.gitignore` 排除，厂商产物不要提交）；
-3. 补依赖：
+3. 补依赖：`@atf/gdt` 已在 `entry/oh-package.json5` 声明（1.1.0），只需补厂商 HAR 的本地依赖：
 
 ```json5
 // entry/oh-package.json5

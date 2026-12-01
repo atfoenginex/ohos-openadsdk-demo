@@ -7,7 +7,8 @@
   "license": "MIT",
   "dependencies": {
     "@atf/openadsdk": "1.1.0",
-    "@atf/gromore": "1.1.0"
+    "@atf/gromore": "1.1.0",
+    "@atf/gdt": "1.1.0"
   },
   "devDependencies": {}
 }

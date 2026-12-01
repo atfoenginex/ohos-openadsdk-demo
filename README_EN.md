@@ -105,8 +105,8 @@ Put your private registry credentials in `~/.ohpm/.ohpmrc` and never commit them
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.0.2",
-    "@atf/gromore": "1.0.2"
+    "@atf/openadsdk": "1.1.0",
+    "@atf/gromore": "1.1.0"
   }
 }
 ```
@@ -251,14 +251,14 @@ GDT's SDK has no public ohpm coordinate, so the adapter uses the peer model: `@a
 
 1. Download the HarmonyOS SDK from the GDT console to get `GDTUnionSDK-default-release.har`;
 2. Place it at `entry/libs/GDTUnionSDK-default-release.har` (excluded by `.gitignore`; do not commit vendor artifacts);
-3. Add the dependency:
+3. Add the dependency: `@atf/gdt` is already declared in `entry/oh-package.json5` (1.1.0); only the vendor HAR needs to be added locally:
 
 ```json5
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.0.2",
-    "@atf/gromore": "1.0.2",
+    "@atf/openadsdk": "1.1.0",
+    "@atf/gromore": "1.1.0",
     "@atf/gdt": "1.1.0",
     "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
   }
@@ -315,7 +315,7 @@ If the permission is missing or denied, the system returns an all-zero placehold
 
 ## 9. FAQ
 
-**Q: `ohpm install` fails with `package '@atf/openadsdk@1.0.2' not found`.**
+**Q: `ohpm install` fails with `package '@atf/openadsdk@1.1.0' not found`.**
 A: Make sure `.ohpmrc` contains `@atf:registry=https://ohpm.cxwlad.com/repos/ohpm/` and that `~/.ohpm/.ohpmrc` holds credentials for that registry.
 
 **Q: `ohpm install` fails with `package '@csj/openadsdk@7.7.0' not found`.**
