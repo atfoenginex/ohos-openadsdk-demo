@@ -242,17 +242,23 @@ ad.bindAd(new NativeAdViewArgs(rootViewID, [clickViewID], [creativeViewID]));
 | 适配器 | 包名 | 厂商 SDK 形态 | 接入方式 |
 | --- | --- | --- | --- |
 | 穿山甲 GroMore | `@atf/gromore` | 远程依赖 `@csj/openadsdk` 7.7.0 | 已默认开启，配好字节仓库即可 |
-| 优量汇 GDT | `@atf/gdt` | 优量汇在 ohpm 无坐标 | 需自备厂商 HAR，见 7.1 |
+| 优量汇 GDT | `@atf/gdt` | 优量汇在 ohpm 无坐标，仓库内提供厂商 HAR | 已默认开启，见 7.1 |
 | 快手联盟 | `@atf/kuaishou` | 内嵌在适配器 HAR 内 | 待发布，发布后按版本号引入 |
 | 美数 | `@atf/meishu` | 远程 `@admate/ms_sdk` | 待发布，发布后按版本号引入 |
 
 ### 7.1 接入优量汇 GDT
 
-优量汇 SDK 在 ohpm 上没有公开坐标，适配器采用 peer 模式：`@atf/gdt` 自己不声明它，必须由接入方提供。缺少时编译报 `Failed to get a resolved OhmUrl for "@gdt/gdt-union-sdk"`。
+优量汇 SDK 在 ohpm 上没有公开坐标，适配器采用 peer 模式：`@atf/gdt` 自己不声明厂商 SDK，必须由接入方提供。缺少时编译报 `Failed to get a resolved OhmUrl for "@gdt/gdt-union-sdk"`。
 
-1. 从优量汇后台下载 HarmonyOS SDK，得到 `GDTUnionSDK-default-release.har`；
-2. 放到 `entry/libs/GDTUnionSDK-default-release.har`（本仓库已用 `.gitignore` 排除，厂商产物不要提交）；
-3. 补依赖：`@atf/gdt` 已在 `entry/oh-package.json5` 声明（1.1.0），只需补厂商 HAR 的本地依赖：
+**厂商 HAR 下载**：本仓库已内置可直接使用的那份，无需再去优量汇后台申请：
+
+- 下载地址：<https://github.com/atfoenginex/ohos-openadsdk-demo/raw/main/entry/libs/GDTUnionSDK-default-release.har>
+- 仓库内路径：[`entry/libs/GDTUnionSDK-default-release.har`](entry/libs/GDTUnionSDK-default-release.har)（约 3.0 MB）
+
+接入步骤（Demo 已完成 1~3，可直接跑；接入方照抄即可）：
+
+1. 把上面的 HAR 放到自己工程的 `entry/libs/GDTUnionSDK-default-release.har`；
+2. 在 `entry/oh-package.json5` 加上适配器与厂商 HAR 两条依赖：
 
 ```json5
 // entry/oh-package.json5
@@ -266,7 +272,16 @@ ad.bindAd(new NativeAdViewArgs(rootViewID, [clickViewID], [creativeViewID]));
 }
 ```
 
-4. 在 `DemoSdkInit.ets` 中放开对应的 `import` 与 `ATFGDTAdapter.register();`。
+3. `ohpm install --all`；
+4. 在 `ATFAdSDK.start()` **之前**注册适配器（见 7.2）：
+
+```ts
+import { ATFGDTAdapter } from '@atf/gdt';
+
+ATFGDTAdapter.register();
+```
+
+> Demo 已经完成上述配置（`DemoSdkInit.ets` 里 `ATFGDTAdapter.register()` 是启用的），拉起后「可用适配器」里会包含 `gdt`。
 
 ### 7.2 适配器注册
 

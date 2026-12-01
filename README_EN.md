@@ -241,7 +241,7 @@ ad.bindAd(new NativeAdViewArgs(rootViewID, [clickViewID], [creativeViewID]));
 | Adapter | Package | Vendor SDK | How to integrate |
 | --- | --- | --- | --- |
 | GroMore (CSJ) | `@atf/gromore` | Remote dependency `@csj/openadsdk` 7.7.0 | Enabled by default; configure the ByteDance registry |
-| GDT (Tencent) | `@atf/gdt` | GDT has no ohpm coordinate | Provide the vendor HAR yourself, see 7.1 |
+| GDT (Tencent) | `@atf/gdt` | GDT has no ohpm coordinate; vendor HAR is bundled in this repo | Enabled by default, see 7.1 |
 | Kuaishou | `@atf/kuaishou` | Vendor SDK bundled inside the adapter HAR | Not released yet |
 | MeiShu | `@atf/meishu` | Remote `@admate/ms_sdk` | Not released yet |
 
@@ -249,9 +249,15 @@ ad.bindAd(new NativeAdViewArgs(rootViewID, [clickViewID], [creativeViewID]));
 
 GDT's SDK has no public ohpm coordinate, so the adapter uses the peer model: `@atf/gdt` does not declare it, and the host app must provide it. Without it the build fails with `Failed to get a resolved OhmUrl for "@gdt/gdt-union-sdk"`.
 
-1. Download the HarmonyOS SDK from the GDT console to get `GDTUnionSDK-default-release.har`;
-2. Place it at `entry/libs/GDTUnionSDK-default-release.har` (excluded by `.gitignore`; do not commit vendor artifacts);
-3. Add the dependency: `@atf/gdt` is already declared in `entry/oh-package.json5` (1.1.0); only the vendor HAR needs to be added locally:
+**Vendor HAR download**: this repo ships a ready-to-use copy, no GDT console access needed:
+
+- Download: <https://github.com/atfoenginex/ohos-openadsdk-demo/raw/main/entry/libs/GDTUnionSDK-default-release.har>
+- In repo: [`entry/libs/GDTUnionSDK-default-release.har`](entry/libs/GDTUnionSDK-default-release.har) (~3.0 MB)
+
+Integration steps (the demo already has 1-3 done, so it runs out of the box):
+
+1. Put the HAR above at `entry/libs/GDTUnionSDK-default-release.har` in your own project;
+2. Declare both the adapter and the vendor HAR in `entry/oh-package.json5`:
 
 ```json5
 // entry/oh-package.json5
@@ -265,7 +271,16 @@ GDT's SDK has no public ohpm coordinate, so the adapter uses the peer model: `@a
 }
 ```
 
-4. Uncomment the matching `import` and `ATFGDTAdapter.register();` in `DemoSdkInit.ets`.
+3. Run `ohpm install --all`;
+4. Register the adapter **before** `ATFAdSDK.start()` (see 7.2):
+
+```ts
+import { ATFGDTAdapter } from '@atf/gdt';
+
+ATFGDTAdapter.register();
+```
+
+> The demo is already wired this way (`ATFGDTAdapter.register()` is enabled in `DemoSdkInit.ets`), so `gdt` shows up in the available-adapters list at launch.
 
 ### 7.2 Registering adapters
 

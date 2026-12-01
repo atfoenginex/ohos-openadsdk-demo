@@ -3,8 +3,8 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { ATFAdSDK, EnvironmentType, SDKConfig } from '@atf/openadsdk';
 import { ATFGroMoreAdapter } from '@atf/gromore';
 // 接入其它厂商时按 README「接入更多厂商」一节添加依赖后再放开对应 import：
-// GDT 依赖已在 entry/oh-package.json5 声明；补 entry/libs/GDTUnionSDK-default-release.har 后放开下两行
-// import { ATFGDTAdapter } from '@atf/gdt';
+// GDT 依赖与厂商 HAR 已随仓库提供（entry/libs/GDTUnionSDK-default-release.har），放开下两行即可启用
+import { ATFGDTAdapter } from '@atf/gdt';
 // import { ATFKuaiShouAdapter } from '@atf/kuaishou';
 // import { ATFMeiShuAdapter } from '@atf/meishu';
 import BuildProfile from 'BuildProfile';
@@ -52,6 +52,7 @@ async function doStart(context: common.UIAbilityContext): Promise<boolean> {
 export function startDemoSDK(context: common.UIAbilityContext): Promise<boolean> {
   // 厂商适配器必须在 SDK 初始化前注册（幂等）；放在这里保证 onCreate 里也不会漏。
   // 未在本仓默认开启的厂商见 README「接入更多厂商」。
+  ATFGDTAdapter.register();
   ATFGroMoreAdapter.register();
   if (startPromise !== null) {
     return startPromise;

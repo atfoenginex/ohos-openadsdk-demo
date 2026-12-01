@@ -15,5 +15,6 @@ local.properties
 **/*.cer
 **/*.p7b
 
-# 厂商 SDK 由接入方自行下载（授权产物，不入库）
+# 厂商 SDK：GDT 随仓库提供，便于直接下载接入；其它厂商产物仍不入库
 entry/libs/*.har
+!entry/libs/GDTUnionSDK-default-release.har
