@@ -260,7 +260,7 @@ ad.bindAd(new NativeAdViewArgs(rootViewID, [clickViewID], [creativeViewID]));
   "dependencies": {
     "@atf/openadsdk": "1.1.0",
     "@atf/gromore": "1.1.0",
-    "@atf/gdt": "1.0.2",
+    "@atf/gdt": "1.1.0",
     "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
   }
 }

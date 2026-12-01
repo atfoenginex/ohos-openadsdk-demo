@@ -259,7 +259,7 @@ GDT's SDK has no public ohpm coordinate, so the adapter uses the peer model: `@a
   "dependencies": {
     "@atf/openadsdk": "1.0.2",
     "@atf/gromore": "1.0.2",
-    "@atf/gdt": "1.0.2",
+    "@atf/gdt": "1.1.0",
     "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
   }
 }
