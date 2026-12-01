@@ -141,10 +141,9 @@ const config = SDKConfig.builder()
   .appID(BuildProfile.DEMO_APP_ID)
   .mediaID(BuildProfile.DEMO_MEDIA_ID)
   .secretKey(BuildProfile.DEMO_SECRET_KEY)
-  // 可选标识：留空则 SDK 自己取（UA 预热 ArkWeb 取系统 UA、OAID 走 getOAID）
+  // 可选
   .customUserAgent(BuildProfile.DEMO_CUSTOM_UA)
   .oaid(BuildProfile.DEMO_OAID)
-  // 用户 ID：写入请求与上报的 params_app
   .userID(BuildProfile.DEMO_USER_ID)
   // 开发环境会输出更完整的联调日志，上线请改为 EnvironmentType.production
   .environmentType(EnvironmentType.development)
@@ -163,16 +162,6 @@ const success: boolean = await ATFAdSDK.start(this.context, config);
 | `ATFAdSDK.generateCreator<T>()` | 获取对应广告类型的构建器 |
 | `ATFAdSDK.isInitialized` | 是否已初始化 |
 | `ATFAdSDK.getAvailableAdapterNames()` | 当前已注册的适配器名称 |
-
-初始化配置里三个可选标识：
-
-| 配置项 | 说明 | 不传时 |
-| --- | --- | --- |
-| `customUserAgent(ua)` | 媒体自定义 UA | SDK 预热 ArkWeb 引擎取系统 UA（`/getads` 用真实 UA） |
-| `oaid(value)` | 媒体注入的 OAID | SDK 调 `identifier.getOAID()` 自动获取，未授权时返回全 0 |
-| `userID(value)` | 用户标识，写入请求与上报 `params_app` | 不带上用户维度 |
-
-Demo 把这三个值放在 `entry/build-profile.json5` 的 `DEMO_CUSTOM_UA` / `DEMO_OAID` / `DEMO_USER_ID`，改配置即可，无需改代码。
 
 完整实现见 `entry/src/main/ets/demo/DemoSdkInit.ets`。Demo 默认注册 `gdt` 与 `gromore` 两个适配器；优量汇厂商 HAR 已随仓库提供，接入说明见 [7.1](#71-接入优量汇-gdt)。
 

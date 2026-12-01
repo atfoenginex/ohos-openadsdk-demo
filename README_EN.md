@@ -140,11 +140,9 @@ const config = SDKConfig.builder()
   .appID(BuildProfile.DEMO_APP_ID)
   .mediaID(BuildProfile.DEMO_MEDIA_ID)
   .secretKey(BuildProfile.DEMO_SECRET_KEY)
-  // Optional identifiers: leave empty and the SDK resolves them itself
-  // (UA via ArkWeb preheat, OAID via getOAID)
+  // Optional
   .customUserAgent(BuildProfile.DEMO_CUSTOM_UA)
   .oaid(BuildProfile.DEMO_OAID)
-  // User ID: written into request/report params_app
   .userID(BuildProfile.DEMO_USER_ID)
   // Development prints more integration logs; switch to EnvironmentType.production for release
   .environmentType(EnvironmentType.development)
@@ -163,16 +161,6 @@ Common `ATFAdSDK` APIs:
 | `ATFAdSDK.generateCreator<T>()` | Returns the builder for the given ad type |
 | `ATFAdSDK.isInitialized` | Whether the SDK is initialized |
 | `ATFAdSDK.getAvailableAdapterNames()` | Names of the currently registered adapters |
-
-Three optional identifiers in the config:
-
-| Option | Description | When omitted |
-| --- | --- | --- |
-| `customUserAgent(ua)` | Media-provided UA | SDK preheats ArkWeb and uses the system UA for `/getads` |
-| `oaid(value)` | Media-injected OAID | SDK calls `identifier.getOAID()`; returns all zeros without consent |
-| `userID(value)` | User identifier written to request/report `params_app` | No user dimension attached |
-
-The demo reads them from `DEMO_CUSTOM_UA` / `DEMO_OAID` / `DEMO_USER_ID` in `entry/build-profile.json5`, so no code change is needed.
 
 See the full implementation in `entry/src/main/ets/demo/DemoSdkInit.ets`. The demo registers both `gdt` and `gromore`; the GDT vendor HAR ships with this repo, see [7.1](#71-integrating-gdt).
 

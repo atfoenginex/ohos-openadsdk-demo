@@ -12,10 +12,9 @@
         "DEMO_INTERSTITIAL_SLOT_ID": "YOUR_INTERSTITIAL_SLOT_ID",
         "DEMO_REWARD_SLOT_ID": "YOUR_REWARD_SLOT_ID",
         "DEMO_FEED_SLOT_ID": "YOUR_FEED_SLOT_ID",
-        // 可选：留空时 SDK 自动取系统 UA / 自动 getOAID；填入后优先使用注入值
+        // 可选
         "DEMO_CUSTOM_UA": "",
         "DEMO_OAID": "",
-        // 用户 ID：写入上报 params_app，接入方传自己登录态里的用户标识
         "DEMO_USER_ID": "atf-demo-user"
       }
     }
