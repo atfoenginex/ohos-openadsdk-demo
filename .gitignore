@@ -15,6 +15,7 @@ local.properties
 **/*.cer
 **/*.p7b
 
-# 厂商 SDK：GDT 随仓库提供，便于直接下载接入；其它厂商产物仍不入库
+# 厂商 SDK：GDT / onemore 随仓库提供，便于直接下载接入；其它厂商产物仍不入库
 entry/libs/*.har
 !entry/libs/GDTUnionSDK-default-release.har
+!entry/libs/onemore.har

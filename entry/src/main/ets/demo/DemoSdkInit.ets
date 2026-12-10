@@ -5,6 +5,8 @@ import { ATFGroMoreAdapter } from '@atf/gromore';
 // 接入其它厂商时按 README「接入更多厂商」一节添加依赖后再放开对应 import：
 // GDT 依赖与厂商 HAR 已随仓库提供（entry/libs/GDTUnionSDK-default-release.har），放开下两行即可启用
 import { ATFGDTAdapter } from '@atf/gdt';
+// 一盟适配器；厂商 HAR 已随仓库提供（entry/libs/onemore.har，见 README 7.3）
+import { ATFOnemoreAdapter } from '@atf/onemore';
 // import { ATFKuaiShouAdapter } from '@atf/kuaishou';
 // import { ATFMeiShuAdapter } from '@atf/meishu';
 import BuildProfile from 'BuildProfile';
@@ -57,6 +59,7 @@ export function startDemoSDK(context: common.UIAbilityContext): Promise<boolean>
   // 未在本仓默认开启的厂商见 README「接入更多厂商」。
   ATFGDTAdapter.register();
   ATFGroMoreAdapter.register();
+  ATFOnemoreAdapter.register();
   if (startPromise !== null) {
     return startPromise;
   }

@@ -47,7 +47,7 @@ Demo 内置以下广告能力示例：
 | 项 | 要求 |
 | --- | --- |
 | DevEco Studio | 5.0 及以上 |
-| HarmonyOS | 5.0.1(13) 及以上 |
+| HarmonyOS | 5.0.5(17) 及以上 |
 | 语言 | ArkTS |
 
 ## 3. 快速开始：运行 Demo
@@ -106,16 +106,19 @@ registry=https://ohpm.openharmony.cn/ohpm/,https://artifact.bytedance.com/reposi
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.1.0",
+    "@atf/openadsdk": "1.1.1",
     "@atf/gromore": "1.1.0",
     "@atf/gdt": "1.1.0",
     // 优量汇厂商 HAR 已随本仓库提供，见 7.1
-    "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
+    "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har",
+    // 一盟适配器与厂商 HAR，见 7.3
+    "@atf/onemore": "1.0.0",
+    "@onemore/sdk": "file:./libs/onemore.har"
   }
 }
 ```
 
-> 只用 GroMore 的话，可以删掉最后两行。
+> 只接入部分厂商时，按 7.1 / 7.3 保留对应依赖即可。
 
 执行：
 
@@ -254,6 +257,7 @@ ad.bindAd(new NativeAdViewArgs(rootViewID, [clickViewID], [creativeViewID]));
 | --- | --- | --- | --- |
 | 穿山甲 GroMore | `@atf/gromore` | 远程依赖 `@csj/openadsdk` 7.7.0 | 已默认开启，配好字节仓库即可 |
 | 优量汇 GDT | `@atf/gdt` | 优量汇在 ohpm 无坐标，仓库内提供厂商 HAR | 已默认开启，见 7.1 |
+| 一盟 onemore | `@atf/onemore` | 一盟在 ohpm 无坐标，仓库内提供厂商 HAR | 已默认开启，见 7.3 |
 | 快手联盟 | `@atf/kuaishou` | 内嵌在适配器 HAR 内 | 待发布，发布后按版本号引入 |
 | 美数 | `@atf/meishu` | 远程 `@admate/ms_sdk` | 待发布，发布后按版本号引入 |
 
@@ -300,11 +304,49 @@ ATFGDTAdapter.register();
 
 ```ts
 import { ATFGDTAdapter } from '@atf/gdt';
+import { ATFOnemoreAdapter } from '@atf/onemore';
 import { ATFGroMoreAdapter } from '@atf/gromore';
 
 ATFGDTAdapter.register();
 ATFGroMoreAdapter.register();
+ATFOnemoreAdapter.register();
 ```
+
+### 7.3 接入 onemore（一盟）
+
+一盟 SDK 在 ohpm 上没有公开坐标，适配器同样是 peer 模式：`@atf/onemore` 自己不声明厂商 SDK，必须由接入方提供。缺少时编译报 `Failed to get a resolved OhmUrl for "@onemore/sdk"`。
+
+**厂商 HAR 下载**：本仓库已内置可直接使用的那份（onemore 2.2.0），无需再找一盟申请：
+
+- 下载地址：<https://github.com/atfoenginex/ohos-openadsdk-demo/raw/main/entry/libs/onemore.har>
+- 仓库内路径：[`entry/libs/onemore.har`](entry/libs/onemore.har)
+
+接入步骤（Demo 已完成 1~4，可直接跑；接入方照抄即可）：
+
+1. 把上面的 HAR 放到自己工程的 `entry/libs/onemore.har`；
+2. 在 `entry/oh-package.json5` 加上适配器与厂商 HAR 两条依赖：
+
+```json5
+// entry/oh-package.json5
+{
+  "dependencies": {
+    "@atf/openadsdk": "1.1.1",
+    "@atf/onemore": "1.0.0",
+    "@onemore/sdk": "file:./libs/onemore.har"
+  }
+}
+```
+
+3. `ohpm install --all`；
+4. 在 `ATFAdSDK.start()` **之前**注册适配器（见 7.2）：
+
+```ts
+import { ATFOnemoreAdapter } from '@atf/onemore';
+
+ATFOnemoreAdapter.register();
+```
+
+> Demo 已经完成上述配置（`DemoSdkInit.ets` 里 `ATFOnemoreAdapter.register()` 是启用的），拉起后「可用适配器」里会包含 `yimeng`。
 
 ## 8. 权限
 
@@ -342,7 +384,7 @@ await atManager.requestPermissionsFromUser(context, permissions);
 
 ## 9. 常见问题
 
-**Q：`ohpm install` 报 `package '@atf/openadsdk@1.1.0' not found`？**
+**Q：`ohpm install` 报 `package '@atf/openadsdk@1.1.1' not found`？**
 A：确认 `.ohpmrc` 里已配置 `@atf:registry=https://ohpm.cxwlad.com/repos/ohpm/`，且 `~/.ohpm/.ohpmrc` 里有该私仓的凭据。
 
 **Q：`ohpm install` 报 `package '@csj/openadsdk@7.7.0' not found`？**
@@ -350,6 +392,9 @@ A：使用 `@atf/gromore` 时必须在 `registry` 中加入 `https://artifact.by
 
 **Q：编译报 `Failed to get a resolved OhmUrl for "@gdt/gdt-union-sdk"`？**
 A：使用了 `@atf/gdt` 但没有提供优量汇厂商 HAR，见「7.1 接入优量汇 GDT」。
+
+**Q：编译报 `Failed to get a resolved OhmUrl for "@onemore/sdk"`？**
+A：使用了 `@atf/onemore` 但没有提供一盟厂商 HAR，见「7.3 接入 onemore（一盟）」。
 
 **Q：广告源已安装，但该广告源不参与竞价？**
 A：确认对应的 `ATFxAdapter.register()` 已在 `ATFAdSDK.start()` 之前调用。

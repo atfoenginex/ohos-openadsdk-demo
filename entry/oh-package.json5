@@ -6,10 +6,13 @@
   "author": "atf",
   "license": "MIT",
   "dependencies": {
-    "@atf/openadsdk": "1.1.0",
+    "@atf/openadsdk": "1.1.1",
     "@atf/gromore": "1.1.0",
     "@atf/gdt": "1.1.0",
-    "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
+    "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har",
+    "@atf/onemore": "1.0.0",
+    // 一盟厂商 HAR 已随本仓库提供，见 7.3
+    "@onemore/sdk": "file:./libs/onemore.har"
   },
   "devDependencies": {}
 }
