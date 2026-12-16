@@ -106,7 +106,7 @@ registry=https://ohpm.openharmony.cn/ohpm/,https://artifact.bytedance.com/reposi
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.1.1",
+    "@atf/openadsdk": "1.2.0",
     "@atf/gromore": "1.1.0",
     "@atf/gdt": "1.1.0",
     // 优量汇厂商 HAR 已随本仓库提供，见 7.1
@@ -279,7 +279,7 @@ ad.bindAd(new NativeAdViewArgs(rootViewID, [clickViewID], [creativeViewID]));
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.1.0",
+    "@atf/openadsdk": "1.2.0",
     "@atf/gromore": "1.1.0",
     "@atf/gdt": "1.1.0",
     "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
@@ -330,7 +330,7 @@ ATFOnemoreAdapter.register();
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.1.1",
+    "@atf/openadsdk": "1.2.0",
     "@atf/onemore": "1.0.0",
     "@onemore/sdk": "file:./libs/onemore.har"
   }

@@ -6,7 +6,7 @@
   "author": "atf",
   "license": "MIT",
   "dependencies": {
-    "@atf/openadsdk": "1.1.1",
+    "@atf/openadsdk": "1.2.0",
     "@atf/gromore": "1.1.0",
     "@atf/gdt": "1.1.0",
     "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har",
