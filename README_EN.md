@@ -105,9 +105,9 @@ Put your private registry credentials in `~/.ohpm/.ohpmrc` and never commit them
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.1.0",
+    "@atf/openadsdk": "1.3.0",
     "@atf/gromore": "1.1.0",
-    "@atf/gdt": "1.1.0",
+    "@atf/gdt": "1.1.2",
     // The GDT vendor HAR ships with this repo, see 7.1
     "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
   }
@@ -274,9 +274,9 @@ Integration steps (the demo already has 1-3 done, so it runs out of the box):
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.1.0",
+    "@atf/openadsdk": "1.3.0",
     "@atf/gromore": "1.1.0",
-    "@atf/gdt": "1.1.0",
+    "@atf/gdt": "1.1.2",
     "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
   }
 }
@@ -341,7 +341,7 @@ If the permission is missing or denied, the system returns an all-zero placehold
 
 ## 9. FAQ
 
-**Q: `ohpm install` fails with `package '@atf/openadsdk@1.1.0' not found`.**
+**Q: `ohpm install` fails with `package '@atf/openadsdk@1.3.0' not found`.**
 A: Make sure `.ohpmrc` contains `@atf:registry=https://ohpm.cxwlad.com/repos/ohpm/` and that `~/.ohpm/.ohpmrc` holds credentials for that registry.
 
 **Q: `ohpm install` fails with `package '@csj/openadsdk@7.7.0' not found`.**

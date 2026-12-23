@@ -106,13 +106,13 @@ registry=https://ohpm.openharmony.cn/ohpm/,https://artifact.bytedance.com/reposi
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.2.0",
+    "@atf/openadsdk": "1.3.0",
     "@atf/gromore": "1.1.0",
-    "@atf/gdt": "1.1.0",
+    "@atf/gdt": "1.1.2",
     // 优量汇厂商 HAR 已随本仓库提供，见 7.1
     "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har",
     // 一盟适配器与厂商 HAR，见 7.3
-    "@atf/onemore": "1.0.0",
+    "@atf/onemore": "1.0.1",
     "@onemore/sdk": "file:./libs/onemore.har"
   }
 }
@@ -279,9 +279,9 @@ ad.bindAd(new NativeAdViewArgs(rootViewID, [clickViewID], [creativeViewID]));
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.2.0",
+    "@atf/openadsdk": "1.3.0",
     "@atf/gromore": "1.1.0",
-    "@atf/gdt": "1.1.0",
+    "@atf/gdt": "1.1.2",
     "@gdt/gdt-union-sdk": "file:./libs/GDTUnionSDK-default-release.har"
   }
 }
@@ -316,7 +316,7 @@ ATFOnemoreAdapter.register();
 
 一盟 SDK 在 ohpm 上没有公开坐标，适配器同样是 peer 模式：`@atf/onemore` 自己不声明厂商 SDK，必须由接入方提供。缺少时编译报 `Failed to get a resolved OhmUrl for "@onemore/sdk"`。
 
-**厂商 HAR 下载**：本仓库已内置可直接使用的那份（onemore 2.2.0），无需再找一盟申请：
+**厂商 HAR 下载**：本仓库已内置可直接使用的那份（onemore 2.8.0），无需再找一盟申请：
 
 - 下载地址：<https://github.com/atfoenginex/ohos-openadsdk-demo/raw/main/entry/libs/onemore.har>
 - 仓库内路径：[`entry/libs/onemore.har`](entry/libs/onemore.har)
@@ -330,8 +330,8 @@ ATFOnemoreAdapter.register();
 // entry/oh-package.json5
 {
   "dependencies": {
-    "@atf/openadsdk": "1.2.0",
-    "@atf/onemore": "1.0.0",
+    "@atf/openadsdk": "1.3.0",
+    "@atf/onemore": "1.0.1",
     "@onemore/sdk": "file:./libs/onemore.har"
   }
 }
